@@ -6,6 +6,8 @@ import java.util.Set;
 import org.fentanylsolutions.drobiazgi.Drobiazgi;
 import org.fentanylsolutions.fentlib.core.FentEarlyMixinLoader;
 
+import com.gtnewhorizon.gtnhmixins.builders.IMixins;
+
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 @SuppressWarnings("unused")
@@ -19,6 +21,6 @@ public class EarlyMixinLoader extends FentEarlyMixinLoader {
 
     @Override
     public List<String> getMixins(Set<String> loadedCoreMods) {
-        return Mixins.getEarlyMixinsForLoader();
+        return IMixins.getEarlyMixins(Mixins.class, loadedCoreMods);
     }
 }

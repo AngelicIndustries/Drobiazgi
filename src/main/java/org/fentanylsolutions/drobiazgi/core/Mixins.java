@@ -1,131 +1,51 @@
 package org.fentanylsolutions.drobiazgi.core;
 
-import org.fentanylsolutions.fentlib.core.FentMixins;
-import org.fentanylsolutions.fentlib.util.MiscUtil;
-import org.fentanylsolutions.fentlib.util.MixinUtil;
+import com.gtnewhorizon.gtnhmixins.builders.IBaseTransformer.Phase;
+import com.gtnewhorizon.gtnhmixins.builders.IMixins;
+import com.gtnewhorizon.gtnhmixins.builders.MixinBuilder;
 
-public class Mixins extends FentMixins {
+public enum Mixins implements IMixins {
 
-    private static final Mixins INSTANCE = new Mixins();
+    BIOME_DICTIONARY(
+        new MixinBuilder("Biome dictionary tags for biomes with local IDs, such as LOTR").setPhase(Phase.EARLY)
+            .addCommonMixins("minecraftforge.MixinBiomeDictionary")),
+    COMPASS(new MixinBuilder("Compass target").setPhase(Phase.EARLY)
+        .addClientMixins("minecraft.MixinTextureCompass")),
+    DOGGY_TALENTS(new MixinBuilder("Doggy Talents' fetching and throws").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.DOGGY_TALENTS)
+        .addCommonMixins("doggytalents.MixinEntityAIFetch", "doggytalents.MixinItemThrowBone")),
+    CUSTOM_NPCS(new MixinBuilder("Drobiazgi spawning in place of CustomNPCs' natural spawning").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.CUSTOM_NPCS)
+        .addCommonMixins("customnpcs.MixinNPCSpawning")),
+    LOTR(new MixinBuilder("LOTR's mugs, territorial bears and lions, and spawner previews").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.LOTR)
+        .addCommonMixins("lotr.MixinLOTRItemMug", "lotr.MixinLOTREntityBear", "lotr.MixinLOTREntityLion")
+        .addClientMixins("lotr.MixinLOTRTileEntityMobSpawnerRenderer")),
+    MO_CREATURES(new MixinBuilder("Territorial Mo' Creatures animals").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.MO_CREATURES)
+        .addCommonMixins("MoCreatures.MixinMoCEntityAnimal")),
+    OCEANCRAFT(new MixinBuilder("OceanCraft's whale variants, sand, shells and events").setPhase(Phase.LATE)
+        .addRequiredMod(TargetMod.OCEANCRAFT)
+        .addCommonMixins(
+            "Oceancraft.MixinEntityRegisterOceancraft",
+            "Oceancraft.MixinEntityWhaleItem",
+            "Oceancraft.MixinWorldGenShells",
+            "Oceancraft.MixinWorldGenQuickSand",
+            "Oceancraft.MixinBlockQuickSand",
+            "Oceancraft.MixinBlockShells",
+            "Oceancraft.MixinItemShells",
+            "Oceancraft.MixinWorldGenPillarHouse",
+            "Oceancraft.MixinOceancraftGoDeepEvent")
+        .addClientMixins("Oceancraft.MixinClientProxyOceancraft"));
+
+    private final MixinBuilder builder;
+
+    Mixins(MixinBuilder builder) {
+        this.builder = builder;
+    }
 
     @Override
-    protected void registerMixins(MixinUtil.Registry registry) {
-        // Minecraft Mixins
-        registry.mixin("MixinBiomeDictionary")
-            .modid("minecraftforge")
-            .phase(MixinUtil.Phase.EARLY)
-            .build();
-
-        registry.mixin("MixinTextureCompass")
-            .phase(MixinUtil.Phase.EARLY)
-            .side(MiscUtil.Side.CLIENT)
-            .build();
-
-        // Doggy Talents Mixins
-        registry.mixin("MixinEntityAIFetch")
-            .modid("doggytalents")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinItemThrowBone")
-            .modid("doggytalents")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        // CustomNPCs Mixins
-        registry.mixin("MixinNPCSpawning")
-            .modid("customnpcs")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        // LOTR Mixins
-        registry.mixin("MixinLOTRItemMug")
-            .modid("lotr")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinLOTREntityBear")
-            .modid("lotr")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinLOTREntityLion")
-            .modid("lotr")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinLOTRTileEntityMobSpawnerRenderer")
-            .modid("lotr")
-            .phase(MixinUtil.Phase.LATE)
-            .side(MiscUtil.Side.CLIENT)
-            .build();
-
-        // MoCreatures Mixins
-        registry.mixin("MixinMoCEntityAnimal")
-            .modid("MoCreatures")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        // OceanCraft Mixins
-        registry.mixin("MixinEntityRegisterOceancraft")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinEntityWhaleItem")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinWorldGenShells")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinWorldGenQuickSand")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinBlockQuickSand")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinBlockShells")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinItemShells")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinWorldGenPillarHouse")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinOceancraftGoDeepEvent")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .build();
-
-        registry.mixin("MixinClientProxyOceancraft")
-            .modid("Oceancraft")
-            .phase(MixinUtil.Phase.LATE)
-            .side(MiscUtil.Side.CLIENT)
-            .build();
-
-        // Other Mixins
-    }
-
-    public static java.util.List<String> getEarlyMixinsForLoader() {
-        return INSTANCE.getEarlyMixins();
-    }
-
-    public static java.util.List<String> getLateMixinsForLoader(java.util.Set<String> loadedCoreMods) {
-        return INSTANCE.getLateMixins(loadedCoreMods);
+    public MixinBuilder getBuilder() {
+        return builder;
     }
 }
