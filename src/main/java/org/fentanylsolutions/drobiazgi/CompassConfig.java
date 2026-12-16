@@ -9,7 +9,7 @@ import com.gtnewhorizon.gtnhlib.config.Config.Sync;
 public final class CompassConfig {
 
     @Comment({ "Dimension list used by compass filtering.",
-        "Accepted values: numeric IDs like \"0\" or exact names resolved by FentLib DimensionUtil." })
+        "Accepted values: numeric IDs like \"0\" or exact names resolved by AngelLib DimensionUtil." })
     @DefaultStringList({ "0", "MiddleEarth" })
     @Sync
     public static String[] compassDimensions = new String[] { "0", "MiddleEarth" };

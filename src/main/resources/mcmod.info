@@ -13,7 +13,7 @@
 		"logoFile": "",
 		"screenshots": [],
 		"parent": "",
-		"requiredMods": ["fentlib"],
+		"requiredMods": ["angellib"],
 		"dependencies": [],
 		"dependants": [],
 		"useDependencyInformation": false

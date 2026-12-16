@@ -7,7 +7,7 @@
 *drobiazg /ˈdrɔ.bjask/ (Polish): trifle, trinket, small thing*
 
 [![hub](images/badges/github.png)](https://github.com/JackOfNoneTrades/Drobiazgi/releases)
-[![maven](images/badges/maven.png)](https://maven.fentanylsolutions.org/#/TODO)
+[![maven](images/badges/maven.png)](https://maven.angelic.industries/#/TODO)
 ![forge](images/badges/forge.png)
 [![cord](images/badges/cord.png)](https://discord.gg/xAWCqGrguG)
 
@@ -111,7 +111,7 @@ Adds targeted fixes for OceanCraft issues:
 
 ## Dependencies
 * [UniMixins](https://modrinth.com/mod/unimixins) [![curse](images/icons/curse.png)](https://www.curseforge.com/minecraft/mc-mods/unimixins)  [![modrinth](images/icons/modrinth.png)](https://modrinth.com/mod/unimixins/versions) [![git](images/icons/git.png)](https://github.com/LegacyModdingMC/UniMixins/releases)
-* [FentLib](https://modrinth.com/mod/gtnhlib)   [![git](images/icons/git.png)](https://github.com/JackOfNoneTrades/FentLib)
+* [AngelLib](https://modrinth.com/mod/angellib)   [![git](images/icons/git.png)](https://github.com/AngelicIndustries/AngelLib)
 
 ## Credits
 * [GT:NH buildscript](https://github.com/GTNewHorizons/ExampleMod1.7.10)

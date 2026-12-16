@@ -4,15 +4,15 @@ import java.util.List;
 import java.util.Set;
 
 import org.fentanylsolutions.drobiazgi.Drobiazgi;
-import org.fentanylsolutions.fentlib.core.FentEarlyMixinLoader;
 
 import com.gtnewhorizon.gtnhmixins.builders.IMixins;
 
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
+import industries.angelic.angellib.core.AngelEarlyMixinLoader;
 
 @SuppressWarnings("unused")
 @IFMLLoadingPlugin.MCVersion("1.7.10")
-public class EarlyMixinLoader extends FentEarlyMixinLoader {
+public class EarlyMixinLoader extends AngelEarlyMixinLoader {
 
     @Override
     public String getMixinConfig() {

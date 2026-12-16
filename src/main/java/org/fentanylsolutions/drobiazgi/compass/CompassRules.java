@@ -9,9 +9,10 @@ import net.minecraft.world.World;
 
 import org.fentanylsolutions.drobiazgi.Config;
 import org.fentanylsolutions.drobiazgi.Drobiazgi;
-import org.fentanylsolutions.fentlib.FentLib;
-import org.fentanylsolutions.fentlib.util.DimensionUtil;
-import org.fentanylsolutions.fentlib.util.DimensionUtil.SimpleDimensionObj;
+
+import industries.angelic.angellib.AngelLib;
+import industries.angelic.angellib.util.DimensionUtil;
+import industries.angelic.angellib.util.DimensionUtil.SimpleDimensionObj;
 
 public final class CompassRules {
 
@@ -111,12 +112,12 @@ public final class CompassRules {
             return Integer.valueOf(dimension.getId());
         }
 
-        Drobiazgi.LOG.warn("Compass config dimension '{}' could not be resolved by FentLib DimensionUtil", value);
+        Drobiazgi.LOG.warn("Compass config dimension '{}' could not be resolved by AngelLib DimensionUtil", value);
         return null;
     }
 
     private static boolean areDimensionProvidersReady() {
-        return FentLib.varInstanceCommon != null && FentLib.varInstanceCommon.providers != null;
+        return AngelLib.varInstanceCommon != null && AngelLib.varInstanceCommon.providers != null;
     }
 
     private static int computeConfigHash(String[] configuredDimensions, boolean useBlacklist, boolean enabled) {
